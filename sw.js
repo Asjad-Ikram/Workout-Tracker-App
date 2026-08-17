@@ -1,5 +1,5 @@
 /* Ironlog service worker — app shell cached for offline use. */
-const CACHE = "ironlog-v2";
+const CACHE = "ironlog-v3";
 const SHELL = [
   "./",
   "./index.html",
