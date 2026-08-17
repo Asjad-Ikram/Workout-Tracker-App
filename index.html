@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080A">
+<meta name="description" content="Workout tracker: your split, working weights, and PRs.">
+<title>Ironlog</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ironlog">
+
+<style>
+  html { background: #08080A; }
+  body {
+    margin: 0;
+    background: #08080A;
+    color: #F2EDE7;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+  #root { min-height: 100vh; }
+  /* Keep the rest timer clear of the Android gesture bar / iOS home indicator. */
+  body .il { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body .restrow { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  body .top { padding-top: calc(14px + env(safe-area-inset-top)); }
+  /* Pre-hydration holding state, so a cold start isn't a white flash. */
+  .boot {
+    display: flex; align-items: center; gap: 9px;
+    padding: 22px 16px;
+    font: 700 .82rem/1 ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: .16em; text-transform: uppercase; color: #8C8279;
+  }
+  .boot i { display: block; width: 4px; border-radius: 1px; }
+</style>
+</head>
+<body>
+  <div id="root">
+    <div class="boot">
+      <span style="display:flex;align-items:flex-end;gap:2px;height:16px">
+        <i style="height:9px;background:#3A2A1E"></i>
+        <i style="height:16px;background:#D2600F"></i>
+        <i style="height:12px;background:#8A3A0C"></i>
+      </span>
+      Ironlog
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (e) {
+          console.warn("Offline mode unavailable:", e);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
